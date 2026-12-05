@@ -1,0 +1,32 @@
+# Tells IndexNow (Bing, Copilot, Yandex, Naver, Seznam...) about new or changed /guides/ pages after each push.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['guides/**', 'sitemap-guides.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every guide URL, not only changed ones'
+        type: boolean
+        default: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Submit URLs
+        run: |
+          B=https://squish.vitacazap.com
+          if [ "${{ inputs.all }}" = "true" ] || ! git rev-parse -q HEAD~1 >/dev/null; then
+            dirs=$(ls -d guides/*/ | grep -v '^guides/img/')
+          else
+            dirs=$(git diff --name-only HEAD~1 HEAD -- guides | grep '/index.html$' | xargs -r -n1 dirname | grep -v '^guides$' | sed 's#$#/#')
+          fi
+          urls="$B/guides/ $B/sitemap-guides.xml"
+          for d in $dirs; do urls="$urls $B/$d"; done
+          echo "$urls" | tr ' ' '\n'
+          python3 tools/guides/indexnow.py $urls
