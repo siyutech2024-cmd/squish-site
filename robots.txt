@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /itch/
+Disallow: /tools/
 
 Sitemap: https://squish.vitacazap.com/sitemap.xml
+Sitemap: https://squish.vitacazap.com/sitemap-guides.xml

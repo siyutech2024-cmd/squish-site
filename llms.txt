@@ -25,3 +25,4 @@ Squish Shelf is a relaxing squishy-toy game. Players press and hold to squeeze r
 - [Bahasa Indonesia](https://squish.vitacazap.com/id/)
 - [ไทย](https://squish.vitacazap.com/th/)
 - [Tiếng Việt](https://squish.vitacazap.com/vi/)
+- [Squishy guides: articles on squishy toys and relaxing games](https://squish.vitacazap.com/guides/)
