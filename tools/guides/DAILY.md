@@ -15,5 +15,7 @@ land on the official site's /play/ or on Google Play. Quality over volume: Googl
 4. python3 tools/guides/build.py, then look at the page (local http.server + Playwright screenshot), check
    no broken images and the description is <= 155 chars.
 5. Add a line to keywords.md, commit to main and push (publishes). The IndexNow workflow pings Bing/Copilot/Yandex
-   by itself; Google finds it via sitemap-guides.xml in robots.txt.
+   by itself; Google finds it via sitemap-guides.xml (submitted in Search Console 2026-12-05). If the Claude in Chrome tools are
+   available, also open Search Console (property https://squish.vitacazap.com/), inspect the new URL and click
+   REQUEST INDEXING (about 10 a day allowed).
 6. Every ~2 weeks: refresh an older page whose facts changed (bump "updated").
