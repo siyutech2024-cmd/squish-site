@@ -24,6 +24,19 @@ if '--toys' in sys.argv: TOYS = sys.argv[sys.argv.index('--toys') + 1]
 
 def esc(s): return html.escape(s, quote=True)
 
+# page chrome per language (articles with meta.lang other than en use these; ar is written right to left)
+UI = {
+    'en': {'guides': 'Guides', 'by': 'By the Squish Shelf team · Published {d}', 'upd': ' · Updated {d}', 'cap': '{n}: toys you can squeeze in Squish Shelf',
+           'alt': '{n} squishy toy in Squish Shelf', 'web': 'Play free in your browser', 'play': 'Get it on Google Play',
+           'cta': 'Try it now: free, no ads, no download in the browser.', 'faq': 'Questions people ask', 'more': 'More squishy guides',
+           'home': 'Squish Shelf home', 'all': 'All guides', 'playlink': 'Play', 'privacy': 'Privacy', 'hub': '/guides/'},
+    'ar': {'guides': 'الأدلة', 'by': 'بقلم فريق Squish Shelf · نُشر في {d}', 'upd': ' · حُدّث في {d}', 'cap': '{n}: ألعاب يمكنك عصرها في Squish Shelf',
+           'alt': 'لعبة سكويشي {n} في Squish Shelf', 'web': 'العب مجانًا في المتصفح', 'play': 'حمّلها من Google Play',
+           'cta': 'جرّبها الآن: مجانية، بدون إعلانات، وبدون تحميل في المتصفح.', 'faq': 'أسئلة شائعة', 'more': 'أدلة سكويشي أخرى',
+           'home': 'الصفحة الرئيسية', 'all': 'كل الأدلة', 'playlink': 'العب', 'privacy': 'الخصوصية', 'hub': '/ar/guides/'},
+}
+RTL = {'ar'}
+
 def load():
     pages = []
     for fn in sorted(os.listdir(SRC)):
@@ -64,21 +77,21 @@ def toy_name(toy):
     return _NAMES.get(toy) or ' '.join(w.capitalize() for w in toy.split('-')[1:])
 
 CSS = """:root{--ink:#3B2E2A;--muted:#7A6670;--pink:#E2557A;--card:#fff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(#FFE3EC,#FFF6EC 420px);color:var(--ink);font:17px/1.7 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#FFE3EC,#FFF6EC 420px);color:var(--ink);font:17px/1.7 Nunito,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans","Noto Sans Arabic",Tahoma,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 16px 64px}a{color:var(--pink)}
 .crumbs{font-size:14px;color:var(--muted);margin:0 0 10px}.crumbs a{color:var(--muted)}
 h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:6px 0 10px}.meta{color:var(--muted);font-size:14px;margin:0 0 16px}
-.answer{background:#fff;border-left:6px solid var(--pink);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-size:18px}
+.answer{background:#fff;border-left:6px solid var(--pink);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-size:18px}[dir=rtl] .answer{border-left:0;border-right:6px solid var(--pink)}
 .hero{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 6px}.hero img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(226,85,122,.10)}
 .hero figcaption{width:100%;text-align:center;color:var(--muted);font-size:14px}
 article,section{background:var(--card);border-radius:22px;padding:20px 22px;margin:18px 0;box-shadow:0 4px 16px rgba(226,85,122,.06)}
 h2{font-size:22px;line-height:1.3;margin:22px 0 6px}article h2:first-child{margin-top:0}h3{font-size:18px;margin:16px 0 4px}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #F3E3D2;padding:8px 6px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid #F3E3D2;padding:8px 6px;text-align:left;vertical-align:top}[dir=rtl] th,[dir=rtl] td{text-align:right}
 .cta{text-align:center;background:#fff;border-radius:22px;padding:20px;margin:18px 0}.cta p{margin:0 0 12px;font-weight:700}
 .cta a{display:inline-block;margin:4px;padding:12px 20px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;text-decoration:none}.cta a.alt{background:#fff;color:var(--pink);border:2px solid #F6C3D2}
 details{border-top:1px solid #F3E3D2;padding:10px 0}summary{font-weight:800;cursor:pointer}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;list-style:none;padding:0;margin:0}
-.cards li{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px rgba(226,85,122,.07)}.cards img{width:72px;height:72px;object-fit:contain;float:right;margin-left:6px}
+.cards li{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 14px rgba(226,85,122,.07)}.cards img{width:72px;height:72px;object-fit:contain;float:right;margin-left:6px}[dir=rtl] .cards img{float:left;margin:0 6px 0 0}
 .cards a{font-weight:800;text-decoration:none}.cards p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}"""
 
@@ -87,16 +100,17 @@ def gtag(slug):
             "function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CWFWC1WCBX',{channel:'site',allow_google_signals:false,allow_ad_personalization_signals:false});"
             "document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta]');if(a)gtag('event','cta_click',{channel:'site',store:a.dataset.cta,guide:'" + slug + "'})});</script>")
 
-def cta(text):
-    return (f'<div class="cta"><p>{esc(text)}</p><a data-cta="web" href="/play/">Play free in your browser</a>'
-            f'<a class="alt" data-cta="play" href="{PLAY}" rel="noopener">Get it on Google Play</a></div>')
+def cta(text, lang='en'):
+    u = UI.get(lang, UI['en'])
+    return (f'<div class="cta"><p>{esc(text)}</p><a data-cta="web" href="/play/">{u["web"]}</a>'
+            f'<a class="alt" data-cta="play" href="{PLAY}" rel="noopener">{u["play"]}</a></div>')
 
-def head(title, desc, url, img, ld, slug, ogtype='article', lang='en'):
+def head(title, desc, url, img, ld, slug, ogtype='article', lang='en', alternates=''):
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{lang}"{' dir="rtl"' if lang in RTL else ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alternates}
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="Squish Shelf"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}{img}">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#FFE3EC"><meta name="robots" content="max-image-preview:large">
@@ -105,6 +119,7 @@ def head(title, desc, url, img, ld, slug, ogtype='article', lang='en'):
 <style>{CSS}</style>{gtag(slug)}</head>'''
 
 def article(p, by_slug):
+    u = UI.get(p['lang'], UI['en']); L = p['lang']
     url = f'{BASE}/guides/{p["slug"]}/'
     imgs = [image(t) for t in p['toys']]
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['h1'], 'description': p['description'], 'inLanguage': p['lang'],
@@ -116,36 +131,55 @@ def article(p, by_slug):
                         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': 'Squish Shelf', 'item': BASE + '/'},
-              {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': BASE + '/guides/'},
+              {'@type': 'ListItem', 'position': 2, 'name': u['guides'], 'item': BASE + u['hub']},
               {'@type': 'ListItem', 'position': 3, 'name': p['h1'], 'item': url}]},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]}]
-    hero = ''.join(f'<img src="{i}" alt="{esc(toy_name(t))} squishy toy in Squish Shelf" width="150" height="150"{"" if n == 0 else " loading=\"lazy\""}>' for n, (t, i) in enumerate(zip(p['toys'], imgs)))
+    hero = ''.join(f'<img src="{i}" alt="{esc(u['alt'].format(n=toy_name(t)))}" width="150" height="150"{"" if n == 0 else " loading=\"lazy\""}>' for n, (t, i) in enumerate(zip(p['toys'], imgs)))
     names = ', '.join(toy_name(t) for t in p['toys'])
-    faq = '<section><h2>Questions people ask</h2>' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in p['faq']) + '</section>'
-    rel = [by_slug[s] for s in p['related'] if s in by_slug and s != p['slug']]
-    rel += [q for q in by_slug.values() if q not in rel and q['slug'] != p['slug']][:max(0, 3 - len(rel))]
-    related = '<section><h2>More squishy guides</h2>' + cards(rel[:4]) + '</section>'
-    upd = f' · Updated {p["updated"]}' if p['updated'] != p['published'] else ''
-    return head(p['title'], p['description'], url, imgs[0], ld, p['slug'], lang=p['lang']) + f'''
+    faq = f'<section><h2>{u["faq"]}</h2>' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in p['faq']) + '</section>'
+    rel = [by_slug[s] for s in p['related'] if s in by_slug and s != p['slug'] and by_slug[s]['lang'] == L]
+    rel += [q for q in by_slug.values() if q not in rel and q['slug'] != p['slug'] and q['lang'] == L][:max(0, 3 - len(rel))]
+    related = f'<section><h2>{u["more"]}</h2>' + cards(rel[:4]) + '</section>'
+    upd = u['upd'].format(d=p['updated']) if p['updated'] != p['published'] else ''
+    ctext = p.get('cta', u['cta'])
+    home = '/ar/' if L == 'ar' else '/'
+    return head(p['title'], p['description'], url, imgs[0], ld, p['slug'], lang=L) + f'''
 <body><main>
-<nav class="crumbs"><a href="/">Squish Shelf</a> › <a href="/guides/">Guides</a></nav>
+<nav class="crumbs"><a href="{home}">Squish Shelf</a> › <a href="{u['hub']}">{u['guides']}</a></nav>
 <h1>{esc(p["h1"])}</h1>
-<p class="meta">By the Squish Shelf team · Published {p["published"]}{upd}</p>
+<p class="meta">{u['by'].format(d=p["published"])}{upd}</p>
 <p class="answer">{esc(p["answer"])}</p>
-<figure class="hero">{hero}<figcaption>{esc(names)}: toys you can squeeze in Squish Shelf</figcaption></figure>
+<figure class="hero">{hero}<figcaption>{esc(u['cap'].format(n=names))}</figcaption></figure>
 <article>
-{p["body"].replace("{{CTA}}", "</article>" + cta(p.get("cta", "Try it now: free, no ads, no download in the browser.")) + "<article>")}
+{p["body"].replace("{{CTA}}", "</article>" + cta(ctext, L) + "<article>")}
 </article>
-{cta(p.get("cta", "Try it now: free, no ads, no download in the browser."))}
+{cta(ctext, L)}
 {faq}
 {related}
-<footer><a href="/">Squish Shelf home</a> · <a href="/guides/">All guides</a> · <a href="/play/">Play</a> · <a href="/privacy/">Privacy</a> · © DESCU AI</footer>
+<footer><a href="{home}">{u['home']}</a> · <a href="{u['hub']}">{u['all']}</a> · <a href="/play/">{u['playlink']}</a> · <a href="/privacy/">{u['privacy']}</a> · © DESCU AI</footer>
 </main></body></html>
 '''
 
 def cards(pages):
     return '<ul class="cards">' + ''.join(
         f'<li><img src="{image(q["toys"][0])}" alt="" width="72" height="72" loading="lazy"><a href="/guides/{q["slug"]}/">{esc(q["h1"])}</a><p>{esc(q["description"])}</p></li>' for q in pages) + '</ul>'
+
+def hub_ar(pages):
+    url = f'{BASE}/ar/guides/'
+    title = 'أدلة السكويشي وألعاب الاسترخاء | Squish Shelf'
+    desc = 'أدلة عن ألعاب السكويشي وألعاب ASMR المريحة وألعاب ضد التوتر التي يمكنك لعبها مجانًا في المتصفح أو على أندرويد.'
+    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'أدلة السكويشي', 'url': url, 'description': desc, 'inLanguage': 'ar',
+           'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'url': f'{BASE}/guides/{p["slug"]}/', 'name': p['h1']} for n, p in enumerate(pages)]}}]
+    return head(title, desc, url, image(pages[0]['toys'][0]), ld, 'hub-ar', ogtype='website', lang='ar') + f'''
+<body><main>
+<nav class="crumbs"><a href="/ar/">Squish Shelf</a> › الأدلة</nav>
+<h1>أدلة السكويشي</h1>
+<p class="answer">كل ما يخص ألعاب السكويشي والألعاب المريحة: أشهر أنواع السكويشي، وكيف يكون ملمسها، وأين يمكنك عصرها مجانًا على الإنترنت. نضيف أدلة جديدة باستمرار.</p>
+{cards(pages)}
+{cta("تريد أن تعصر بدل أن تقرأ؟ Squish Shelf مجانية وبدون إعلانات.", 'ar')}
+<footer><a href="/ar/">الصفحة الرئيسية</a> · <a href="/play/">العب</a> · <a href="/privacy/">الخصوصية</a> · <a href="/guides/" hreflang="en">English guides</a> · © DESCU AI</footer>
+</main></body></html>
+'''
 
 def hub(pages):
     url = f'{BASE}/guides/'
@@ -160,7 +194,7 @@ def hub(pages):
 <p class="answer">Everything about squishy toys and satisfying, relaxing games: what the trending squishies are, how they feel, and where you can squeeze them for free online. New guides are added often.</p>
 {cards(pages)}
 {cta("Want to squeeze instead of read? Squish Shelf is free, with no ads.")}
-<footer><a href="/">Squish Shelf home</a> · <a href="/play/">Play</a> · <a href="/privacy/">Privacy</a> · © DESCU AI</footer>
+<footer><a href="/">Squish Shelf home</a> · <a href="/play/">Play</a> · <a href="/privacy/">Privacy</a> · <a href="/ar/guides/" hreflang="ar">أدلة بالعربية</a> · © DESCU AI</footer>
 </main></body></html>
 '''
 
@@ -169,9 +203,14 @@ def main():
     for p in pages:
         d = os.path.join(OUT, p['slug']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(article(p, by_slug))
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(hub(pages))
-    newest = max(p['updated'] for p in pages)
-    urls = [(f'{BASE}/guides/', newest)] + [(f'{BASE}/guides/{p["slug"]}/', p['updated']) for p in pages]
+    en = [p for p in pages if p['lang'] == 'en']; ar = [p for p in pages if p['lang'] == 'ar']
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(hub(en))
+    urls = [(f'{BASE}/guides/', max(p['updated'] for p in en))]
+    if ar:
+        d = os.path.join(SITE, 'ar', 'guides'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(hub_ar(ar))
+        urls.append((f'{BASE}/ar/guides/', max(p['updated'] for p in ar)))
+    urls += [(f'{BASE}/guides/{p["slug"]}/', p['updated']) for p in pages]
     open(os.path.join(SITE, 'sitemap-guides.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
     rb = os.path.join(SITE, 'robots.txt'); r = open(rb).read()
