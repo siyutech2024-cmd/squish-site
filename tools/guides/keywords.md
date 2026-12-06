@@ -10,3 +10,9 @@
 2026-12-05 | christmas-squishies | christmas squishies, holiday squishy, squishy stocking stuffers
 2026-12-05 | squishy-blind-box | squishy blind box, mystery squishy, squishy blind bag
 2026-12-06 | needoh-sold-out | needoh sold out, where to buy needoh, needoh fake, needoh alternative
+2026-12-07 | ar-squishy-games-online (ar) | لعبة سكويشي, ألعاب سكويشي أونلاين, محاكي سكويشي
+2026-12-07 | ar-anti-stress-games (ar) | ألعاب ضد التوتر, ألعاب مضادة للتوتر, ألعاب استرخاء
+2026-12-07 | ar-slime-games (ar) | ألعاب سلايم, سلايم أونلاين, سلايم الزبدة
+2026-12-07 | ar-pop-it-online (ar) | بوب إت, بوب ات اون لاين, فقاعات التغليف
+2026-12-07 | ar-blind-box-game (ar) | صندوق مفاجآت, بلايند بوكس, لعبة صناديق المفاجآت
+2026-12-07 | ar-ramadan-relaxing-games (ar) | ألعاب رمضان, ألعاب هادئة, ألعاب بعد الإفطار
