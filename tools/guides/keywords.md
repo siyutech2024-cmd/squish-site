@@ -16,3 +16,4 @@
 2026-12-07 | ar-pop-it-online (ar) | بوب إت, بوب ات اون لاين, فقاعات التغليف
 2026-12-07 | ar-blind-box-game (ar) | صندوق مفاجآت, بلايند بوكس, لعبة صناديق المفاجآت
 2026-12-07 | ar-ramadan-relaxing-games (ar) | ألعاب رمضان, ألعاب هادئة, ألعاب بعد الإفطار
+2026-12-07 | squishy-advent-calendar | squishy advent calendar, needoh advent calendar, fidget advent calendar, dumpling advent calendar
