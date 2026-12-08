@@ -17,3 +17,4 @@
 2026-12-07 | ar-blind-box-game (ar) | صندوق مفاجآت, بلايند بوكس, لعبة صناديق المفاجآت
 2026-12-07 | ar-ramadan-relaxing-games (ar) | ألعاب رمضان, ألعاب هادئة, ألعاب بعد الإفطار
 2026-12-07 | squishy-advent-calendar | squishy advent calendar, needoh advent calendar, fidget advent calendar, dumpling advent calendar
+2026-12-08 | fidget-toys-for-adults | fidget toys for adults, desk fidget toys, quiet fidget toys, virtual fidget toys, fidget cube
