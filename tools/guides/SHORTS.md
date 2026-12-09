@@ -1,0 +1,20 @@
+# Daily YouTube Short (DESU OK 2026-12-09: "2 ok" = post under his accounts)
+
+Channel: PPlayerGame (YouTube Studio, signed in in DESU's Chrome; the channel also carries another game, Scratch Tycoon, leave those alone).
+One Short a day, after the daily guide page. Description always links /play/ (utm_source=youtube&utm_medium=social&utm_campaign=shorts)
+and Google Play; title has the toy/material + "ASMR" + "Squish Shelf" + #shorts; "not made for kids"; Public.
+
+Upload: push the mp4 to squish-site branch tmp-upload, in Studio open .../videos/upload?d=ud, then in the page:
+fetch raw.githubusercontent.com/.../tmp-upload/v.mp4 -> File -> DataTransfer -> input[type=file] + change event (works, CORS ok).
+Afterwards force-push an empty commit to tmp-upload. Title box needs cmd+a (Mac) to select all.
+
+Queue (files in /mnt/project-files/squish-promo/), take the first unposted:
+- [x] 2026-11-27 squish-mix-en.mp4  https://youtube.com/shorts/6HfuKUQGyKU
+- [x] 2026-12-09 squish-jelly-en.mp4 https://youtube.com/shorts/1gbe7yvd_nM
+- [ ] squish-egg-en.mp4
+- [ ] squish-egg-zh.mp4 (Chinese title/description)
+- [ ] squish-jelly-zh.mp4 (Chinese)
+- [ ] squish-mix-zh.mp4 (Chinese)
+When the queue is empty: record a new 15-25 s vertical clip of the day's guide toys (recipe in project memory squish-promotion:
+local build served, Playwright recordVideo 432x768 -> 1080x1920, WebAudio captured), save it to squish-promo/, add it here.
+If recording fails, skip the Short that day and say so.
