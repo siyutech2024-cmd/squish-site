@@ -198,6 +198,8 @@ def hub(pages):
 </main></body></html>
 '''
 
+PRESS_UPDATED = '2026-12-09'  # bump when press/index.html changes
+
 def main():
     pages = load(); by_slug = {p['slug']: p for p in pages}
     for p in pages:
@@ -211,8 +213,16 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(hub_ar(ar))
         urls.append((f'{BASE}/ar/guides/', max(p['updated'] for p in ar)))
     urls += [(f'{BASE}/guides/{p["slug"]}/', p['updated']) for p in pages]
+    if os.path.exists(os.path.join(SITE, 'press', 'index.html')): urls.append((f'{BASE}/press/', PRESS_UPDATED))
     open(os.path.join(SITE, 'sitemap-guides.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
+    # GEO: list every guide with its quick answer in llms.txt, so AI assistants can find and quote them.
+    # build-site.py (landing pages) rewrites llms.txt; this section is re-added on every guides build.
+    lf = os.path.join(SITE, 'llms.txt'); L = open(lf, encoding='utf-8').read()
+    L = re.sub(r'\n## Guides \(answers\).*\Z', '', L, flags=re.S).rstrip('\n')
+    L += '\n- [Press kit and fact sheet](' + BASE + '/press/)\n' if 'press/' not in L else '\n'
+    L += '\n## Guides (answers)\n' + ''.join(f'- [{p["h1"]}]({BASE}/guides/{p["slug"]}/): {p["answer"]}\n' for p in pages if p['lang'] == 'en')
+    open(lf, 'w', encoding='utf-8').write(L)
     rb = os.path.join(SITE, 'robots.txt'); r = open(rb).read()
     if 'sitemap-guides.xml' not in r: open(rb, 'w').write(r.rstrip('\n') + f'\nSitemap: {BASE}/sitemap-guides.xml\n')
     print('built', len(pages), 'guides:', ', '.join(p['slug'] for p in pages))

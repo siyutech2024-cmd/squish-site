@@ -3,7 +3,7 @@ name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ['guides/**', 'sitemap-guides.xml']
+    paths: ['guides/**', 'press/**', 'sitemap-guides.xml']
   workflow_dispatch:
     inputs:
       all:
@@ -24,7 +24,7 @@ jobs:
           if [ "${{ inputs.all }}" = "true" ] || ! git rev-parse -q HEAD~1 >/dev/null; then
             dirs=$(ls -d guides/*/ | grep -v '^guides/img/')
           else
-            dirs=$(git diff --name-only HEAD~1 HEAD -- guides | grep '/index.html$' | xargs -r -n1 dirname | grep -v '^guides$' | sed 's#$#/#')
+            dirs=$(git diff --name-only HEAD~1 HEAD -- guides press | grep '/index.html$' | xargs -r -n1 dirname | grep -v '^guides$' | sed 's#$#/#')
           fi
           urls="$B/guides/ $B/sitemap-guides.xml"
           for d in $dirs; do urls="$urls $B/$d"; done
