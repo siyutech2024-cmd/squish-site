@@ -11,7 +11,7 @@ Afterwards force-push an empty commit to tmp-upload. Title box needs cmd+a (Mac)
 Queue (files in /mnt/project-files/squish-promo/), take the first unposted:
 - [x] 2026-11-27 squish-mix-en.mp4  https://youtube.com/shorts/6HfuKUQGyKU
 - [x] 2026-12-09 squish-jelly-en.mp4 https://youtube.com/shorts/1gbe7yvd_nM
-- [ ] squish-egg-en.mp4
+- [x] 2026-12-10 squish-egg-en.mp4 https://youtube.com/shorts/oU9ToW6pLec (ice crystal egg)
 - [ ] squish-egg-zh.mp4 (Chinese title/description)
 - [ ] squish-jelly-zh.mp4 (Chinese)
 - [ ] squish-mix-zh.mp4 (Chinese)
