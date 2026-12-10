@@ -19,3 +19,4 @@
 2026-12-07 | squishy-advent-calendar | squishy advent calendar, needoh advent calendar, fidget advent calendar, dumpling advent calendar
 2026-12-08 | fidget-toys-for-adults | fidget toys for adults, desk fidget toys, quiet fidget toys, virtual fidget toys, fidget cube
 2026-12-09 | best-squishy-games | best squishy games, squishy game app, squishy games for android/iphone, squishy game no ads
+2026-12-10 | squishy-butter-squeezy | squishy butter, squeezy butter, butter squishy, squeezy toy, squishy duck, food squishy
