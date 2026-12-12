@@ -50,4 +50,6 @@ details{border-top:1px solid #F3E3D2;padding:10px 0}summary{font-weight:800;curs
 </main>
 <script>// a friend's invite code in the link is handed on to the browser version, and to the Android app through Google Play's install referrer
 (function(){var m=/[?&]code=([A-Za-z0-9]{4,8})/.exec(location.search);if(m){var a=document.getElementById('web');a.href+= '?code='+m[1];var p=document.querySelector('a[data-cta="play"]');if(p)p.href+='&referrer='+encodeURIComponent('code='+m[1]);}})();</script>
+<script>// on an Android phone the Google Play app is the first, main button (DESU 2026-12-12: grow Play installs)
+(function(){if(!/Android/i.test(navigator.userAgent))return;var p=document.querySelector('a[data-cta="play"]'),w=document.getElementById('web');if(!p||!w)return;p.classList.remove('alt');w.classList.add('alt');w.parentNode.insertBefore(p,w);if(p.href.indexOf('referrer=')<0)p.href+='&referrer='+encodeURIComponent('utm_source=site&utm_medium=landing&utm_campaign=android_first');})();</script>
 </body></html>
