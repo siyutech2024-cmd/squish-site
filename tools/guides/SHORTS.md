@@ -14,7 +14,7 @@ Queue (files in /mnt/project-files/squish-promo/), take the first unposted:
 - [x] 2026-12-10 squish-egg-en.mp4 https://youtube.com/shorts/oU9ToW6pLec (ice crystal egg)
 - [ ] squish-egg-zh.mp4 (Chinese title/description)
 - [x] 2026-12-18 squish-jelly-zh.mp4 https://youtube.com/shorts/vvMkA6GmHT8 (zh title, link /zh-tw/)
-- [ ] squish-mix-zh.mp4 (Chinese)
+- [x] 2026-12-19 squish-mix-zh.mp4 https://youtube.com/shorts/xPmgyjYV1yI
 When the queue is empty: record a new 15-25 s vertical clip of the day's guide toys (recipe in project memory squish-promotion:
 local build served, Playwright recordVideo 432x768 -> 1080x1920, WebAudio captured), save it to squish-promo/, add it here.
 If recording fails, skip the Short that day and say so.
