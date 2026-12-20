@@ -74,6 +74,8 @@ def toy_name(toy):
             for k, v in json.load(open(f, encoding='utf-8')).items():
                 m = re.search(r'(?:on|Snap|Crush|Press|Slice|peel|Squish and stretch|Poke|Squeeze|Pull|Knead|with) (.+?)(?: along| into| to| and| gently| for|\.)', v)
                 if m: _NAMES[k.split('.')[1]] = m.group(1)
+    if toy == 'color-color-change-capybara' and toy not in _NAMES:
+        return 'Color-Change Capybara'
     return _NAMES.get(toy) or ' '.join(w.capitalize() for w in toy.split('-')[1:])
 
 CSS = """:root{--ink:#3B2E2A;--muted:#7A6670;--pink:#E2557A;--card:#fff}
@@ -118,8 +120,42 @@ def head(title, desc, url, img, ld, slug, ogtype='article', lang='en', alternate
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>{gtag(slug)}</head>'''
 
+def local_cta(p):
+    from urllib.parse import urlencode
+    u = p['labels']
+    campaign = 'guide_' + p['slug'].replace('-', '_')
+    tags = urlencode(dict(utm_source='squish_site', utm_medium='guide', utm_campaign=campaign))
+    play = PLAY + '&' + urlencode({'referrer': tags})
+    return (f'<div class="cta"><p>{esc(u["cta"])}</p>'
+            f'<a data-cta="play" href="{esc(play)}" rel="noopener">{esc(u["play"])}</a>'
+            f'<a class="alt" data-cta="web" href="/play/">{esc(u["web"])}</a></div>')
+
+
+def local_links(pages):
+    items = []
+    for p in sorted(pages, key=lambda p: p['lang']):
+        u = p['labels']
+        items.append(f'<li lang="{p["lang"]}"><a href="/guides/{p["slug"]}/" hreflang="{p["lang"]}">'
+                     f'{esc(u["language"])}</a><p>{esc(u["topic"])}</p></li>')
+    return '<h2>Guides in more languages</h2><ul class="cards">' + ''.join(items) + '</ul>'
+
+
+def link_landing(p):
+    # Preserve the landing page's own copy and buttons. Only update its guide link.
+    u = p['labels']
+    path = os.path.join(SITE, u['landing'].strip('/'), 'index.html')
+    with open(path, encoding='utf-8') as f:
+        old = f.read()
+    anchor = f'<a href="../guides/{p["slug"]}/">{esc(u["topic"])}</a>'
+    new = re.sub(r'<a href="\.\./guides/(?:[a-z0-9-]+/)?">[^<]*</a>', lambda _: anchor, old, count=1)
+    if new != old:
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(new)
+
+
 def article(p, by_slug):
-    u = UI.get(p['lang'], UI['en']); L = p['lang']
+    L = p['lang']
+    u = p.get('labels') or UI.get(L, UI['en'])
     url = f'{BASE}/guides/{p["slug"]}/'
     imgs = [image(t) for t in p['toys']]
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['h1'], 'description': p['description'], 'inLanguage': p['lang'],
@@ -134,26 +170,47 @@ def article(p, by_slug):
               {'@type': 'ListItem', 'position': 2, 'name': u['guides'], 'item': BASE + u['hub']},
               {'@type': 'ListItem', 'position': 3, 'name': p['h1'], 'item': url}]},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]}]
-    hero = ''.join(f'<img src="{i}" alt="{esc(u['alt'].format(n=toy_name(t)))}" width="150" height="150"{"" if n == 0 else " loading=\"lazy\""}>' for n, (t, i) in enumerate(zip(p['toys'], imgs)))
-    names = ', '.join(toy_name(t) for t in p['toys'])
+    if 'labels' in p:
+        names = ' · '.join(esc(name) for name in p['toyLabels'])
+        hero = ''.join(f'<img src="{src}" alt="{esc(name)}" width="150" height="150">'
+                       for src, name in zip(imgs, p['toyLabels']))
+        caption = names
+    else:
+        hero = ''.join(f'<img src="{i}" alt="{esc(u['alt'].format(n=toy_name(t)))}" width="150" height="150"{"" if n == 0 else " loading=\"lazy\""}>' for n, (t, i) in enumerate(zip(p['toys'], imgs)))
+        names = ', '.join(toy_name(t) for t in p['toys'])
+        caption = esc(u['cap'].format(n=names))
     faq = f'<section><h2>{u["faq"]}</h2>' + ''.join(f'<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in p['faq']) + '</section>'
     rel = [by_slug[s] for s in p['related'] if s in by_slug and s != p['slug'] and by_slug[s]['lang'] == L]
     rel += [q for q in by_slug.values() if q not in rel and q['slug'] != p['slug'] and q['lang'] == L][:max(0, 3 - len(rel))]
     related = f'<section><h2>{u["more"]}</h2>' + cards(rel[:4]) + '</section>'
     upd = u['upd'].format(d=p['updated']) if p['updated'] != p['published'] else ''
     ctext = p.get('cta', u['cta'])
-    home = '/ar/' if L == 'ar' else '/'
-    return head(p['title'], p['description'], url, imgs[0], ld, p['slug'], lang=L) + f'''
+    home = u.get('landing', '/ar/' if L == 'ar' else '/')
+    if not rel:
+        related = ''
+    if 'labels' in p:
+        ld[0]['mentions']['url'] = BASE + home
+        ld[0]['about'] = u['topic']
+        ld[1]['itemListElement'][0]['item'] = BASE + home
+    buttons = local_cta(p) if 'labels' in p else cta(ctext, L)
+    header = head(p['title'], p['description'], url, imgs[0], ld, p['slug'], lang=L)
+    if 'labels' in p:
+        header = header.replace('</style>', '''
+.hero{flex-wrap:wrap;gap:2%}.hero img{width:31%;max-width:150px;height:auto;aspect-ratio:1}.hero figcaption{margin-top:8px}
+.cta a{background:#b52b59}.crumbs a,footer a{color:#933655}h1,h2,h3{overflow-wrap:anywhere}
+html:lang(ko) h1,html:lang(ko) h2{word-break:keep-all}
+</style>''')
+    return header + f'''
 <body><main>
 <nav class="crumbs"><a href="{home}">Squish Shelf</a> › <a href="{u['hub']}">{u['guides']}</a></nav>
 <h1>{esc(p["h1"])}</h1>
 <p class="meta">{u['by'].format(d=p["published"])}{upd}</p>
 <p class="answer">{esc(p["answer"])}</p>
-<figure class="hero">{hero}<figcaption>{esc(u['cap'].format(n=names))}</figcaption></figure>
+<figure class="hero">{hero}<figcaption>{caption}</figcaption></figure>
 <article>
 {p["body"].replace("{{CTA}}", "</article>" + cta(ctext, L) + "<article>")}
 </article>
-{cta(ctext, L)}
+{buttons}
 {faq}
 {related}
 <footer><a href="{home}">{u['home']}</a> · <a href="{u['hub']}">{u['all']}</a> · <a href="/play/">{u['playlink']}</a> · <a href="/privacy/">{u['privacy']}</a> · © DESCU AI</footer>
@@ -181,7 +238,7 @@ def hub_ar(pages):
 </main></body></html>
 '''
 
-def hub(pages):
+def hub(pages, local):
     url = f'{BASE}/guides/'
     title = 'Squishy Toy Guides & Relaxing Games | Squish Shelf'
     desc = 'Guides to squishy toys, satisfying ASMR games and stress relief you can play free in your browser or on Android.'
@@ -192,6 +249,8 @@ def hub(pages):
 <nav class="crumbs"><a href="/">Squish Shelf</a> › Guides</nav>
 <h1>Squishy guides</h1>
 <p class="answer">Everything about squishy toys and satisfying, relaxing games: what the trending squishies are, how they feel, and where you can squeeze them for free online. New guides are added often.</p>
+{local_links(local)}
+<h2>English guides</h2>
 {cards(pages)}
 {cta("Want to squeeze instead of read? Squish Shelf is free, with no ads.")}
 <footer><a href="/">Squish Shelf home</a> · <a href="/play/">Play</a> · <a href="/privacy/">Privacy</a> · <a href="/ar/guides/" hreflang="ar">أدلة بالعربية</a> · © DESCU AI</footer>
@@ -206,8 +265,11 @@ def main():
         d = os.path.join(OUT, p['slug']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(article(p, by_slug))
     en = [p for p in pages if p['lang'] == 'en']; ar = [p for p in pages if p['lang'] == 'ar']
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(hub(en))
-    urls = [(f'{BASE}/guides/', max(p['updated'] for p in en))]
+    local = [p for p in pages if 'labels' in p]
+    for p in local:
+        link_landing(p)
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(hub(en, local))
+    urls = [(f'{BASE}/guides/', max(p['updated'] for p in en + local))]
     if ar:
         d = os.path.join(SITE, 'ar', 'guides'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(hub_ar(ar))
@@ -222,6 +284,9 @@ def main():
     L = re.sub(r'\n## Guides \(answers\).*\Z', '', L, flags=re.S).rstrip('\n')
     L += '\n- [Press kit and fact sheet](' + BASE + '/press/)\n' if 'press/' not in L else '\n'
     L += '\n## Guides (answers)\n' + ''.join(f'- [{p["h1"]}]({BASE}/guides/{p["slug"]}/): {p["answer"]}\n' for p in pages if p['lang'] == 'en')
+    for p in pages:
+        if p['lang'] != 'en':
+            L += f'- [{p["lang"]}] [{p["h1"]}]({BASE}/guides/{p["slug"]}/): {p["answer"]}\n'
     open(lf, 'w', encoding='utf-8').write(L)
     rb = os.path.join(SITE, 'robots.txt'); r = open(rb).read()
     if 'sitemap-guides.xml' not in r: open(rb, 'w').write(r.rstrip('\n') + f'\nSitemap: {BASE}/sitemap-guides.xml\n')
