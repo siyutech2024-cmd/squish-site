@@ -19,4 +19,11 @@ When the queue is empty: record a new 15-25 s vertical clip of the day's guide t
 local build served, Playwright recordVideo 432x768 -> 1080x1920, WebAudio captured), save it to squish-promo/, add it here.
 If recording fails, skip the Short that day and say so.
 Note 2026-12-18: another thread also posts localized Shorts (de/vi/tr) on this channel; check Studio > Content > Shorts first and don't repeat a clip just posted.
-- Queue is now EMPTY (2026-12-22): next run records a new clip (see below).
+- More clips (already posted on TikTok, not on YouTube) in squish-promo/cute-videos/:
+- [x] 2026-12-23 cute-videos/bear-en.mp4 https://youtube.com/shorts/GbRj9VifslU
+- [ ] cute-videos/capy-vi.mp4 (Vietnamese UI)
+- [ ] cute-videos/bunny-pt.mp4 (Portuguese UI)
+- [ ] cute-videos/panda-es.mp4 (Spanish UI)
+- [ ] cute-videos/chick-ja.mp4 (Japanese UI)
+- [ ] cute-videos/donut-ko.mp4 (Korean UI)
+- [ ] cute-videos/raccoon-th.mp4 (Thai UI)
