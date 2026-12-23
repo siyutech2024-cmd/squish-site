@@ -27,3 +27,4 @@
 2026-12-20 | relaxing-phone-games | relaxing phone games, relaxing mobile games, cozy mobile games, calming games for phone, relaxing games android/iphone
 2026-12-21 | capybara-squishy | capybara squishy, taba capybara, capybara squishy toy, capybara game
 2026-12-22 | squishy-gifts | squishy gifts, squishy stocking stuffers, best squishy gifts, last minute stocking stuffers
+2026-12-23 | how-to-clean-squishy | how to clean a squishy, sticky squishy fix, how to make a taba squishy sticky again, dusty squishy, squishy care
