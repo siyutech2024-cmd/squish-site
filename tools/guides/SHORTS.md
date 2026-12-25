@@ -22,9 +22,9 @@ Note 2026-12-18: another thread also posts localized Shorts (de/vi/tr) on this c
 - More clips (already posted on TikTok, not on YouTube) in squish-promo/cute-videos/:
 - [x] 2026-12-23 cute-videos/bear-en.mp4 https://youtube.com/shorts/GbRj9VifslU
 - [x] 2026-12-24 cute-videos/capy-vi.mp4 https://youtube.com/shorts/JPj5U_cDzok (vi title)
-- [ ] cute-videos/bunny-pt.mp4 (Portuguese UI)
+- [x] 2026-12-25 cute-videos/bunny-pt.mp4 https://youtube.com/shorts/NHb8Mse8hxM (pt title)
 - [ ] cute-videos/panda-es.mp4 (Spanish UI)
 - [ ] cute-videos/chick-ja.mp4 (Japanese UI)
 - [ ] cute-videos/donut-ko.mp4 (Korean UI)
 - [ ] cute-videos/raccoon-th.mp4 (Thai UI)
-- Upload tip: never press Escape in the upload dialog (closes it, leaves a draft). Fill title/description by JS focus on '#title-textarea #textbox' / '#description-textarea #textbox' then type; Next = document.querySelector('#next-button').click(); Public = tp-yt-paper-radio-button[name=PUBLIC].
+- Upload tip: never press Escape in the upload dialog (closes it, leaves a draft). Fill title/description by JS focus on '#title-textarea #textbox' / '#description-textarea #textbox' then type; Next = document.querySelector('#next-button').click(); Public = tp-yt-paper-radio-button[name=PUBLIC]; Publish = #done-button.
