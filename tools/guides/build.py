@@ -97,10 +97,15 @@ details{border-top:1px solid #F3E3D2;padding:10px 0}summary{font-weight:800;curs
 .cards a{font-weight:800;text-decoration:none}.cards p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}"""
 
+ANDROID_PLAY_FIRST = '''<script>// on an Android phone Google Play is the first, main button, as on the home page
+document.addEventListener('DOMContentLoaded',function(){if(!/Android/i.test(navigator.userAgent))return;document.querySelectorAll('.cta').forEach(function(c){var p=c.querySelector('a[data-cta="play"]'),w=c.querySelector('a[data-cta="web"]');if(!p||!w)return;p.classList.remove('alt');w.classList.add('alt');c.insertBefore(p,c.querySelector('a[data-cta]'));if(p.href.indexOf('referrer=')<0)p.href+='&referrer='+encodeURIComponent('utm_source=site&utm_medium=guide&utm_campaign='+(location.pathname.split('/')[2]||'guides'))})});</script>'''
+
+
 def gtag(slug):
     return ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-CWFWC1WCBX\"></script><script>window.dataLayer=window.dataLayer||[];"
             "function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CWFWC1WCBX',{channel:'site',allow_google_signals:false,allow_ad_personalization_signals:false});"
-            "document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta]');if(a)gtag('event','cta_click',{channel:'site',store:a.dataset.cta,guide:'" + slug + "'})});</script>")
+            "document.addEventListener('click',function(e){var a=e.target.closest('a[data-cta]');if(a)gtag('event','cta_click',{channel:'site',store:a.dataset.cta,guide:'" + slug + "'})});</script>"
+            + ANDROID_PLAY_FIRST)
 
 def cta(text, lang='en'):
     u = UI.get(lang, UI['en'])
