@@ -25,7 +25,7 @@ Note 2026-12-18: another thread also posts localized Shorts (de/vi/tr) on this c
 - [x] 2026-12-25 cute-videos/bunny-pt.mp4 https://youtube.com/shorts/NHb8Mse8hxM (pt title)
 - [x] 2026-12-26 cute-videos/panda-es.mp4 https://youtube.com/shorts/fzCriwvoUWM (es title)
 - [x] 2026-12-27 cute-videos/chick-ja.mp4 https://youtube.com/shorts/Y9IgVdwH98o (ja title)
-- [ ] cute-videos/donut-ko.mp4 (Korean UI)
+- [x] 2026-12-28 cute-videos/donut-ko.mp4 https://youtube.com/shorts/1idaOZLhiUM (ko title)
 - [ ] cute-videos/raccoon-th.mp4 (Thai UI)
 - Upload tip: never press Escape in the upload dialog (closes it, leaves a draft). Fill title/description by JS focus on '#title-textarea #textbox' / '#description-textarea #textbox' then type; Next = document.querySelector('#next-button').click(); Public = tp-yt-paper-radio-button[name=PUBLIC]; Publish = #done-button.
 - Search Console: if REQUEST INDEXING says rejected right after a push, wait a few minutes (Pages CDN) and request again.
