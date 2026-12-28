@@ -33,3 +33,4 @@
 2026-12-26 | peeling-asmr | peeling asmr, satisfying peeling, screen protector peeling, peeling game, that peeling feeling
 2026-12-27 | ice-asmr | ice asmr, ice crunching asmr, ice cracking sounds, satisfying ice, ice eating asmr, crack ice game
 2026-12-27 | squishy-dumpling-uk | squishy dumpling uk, mystery squishy dumpling uk, squishy dumpling recall uk, fake squishy dumpling (UK push; British spelling)
+2026-12-28 | chocolate-asmr | chocolate asmr, chocolate snap, chocolate snapping sound, why does chocolate snap, chocolate breaking asmr
