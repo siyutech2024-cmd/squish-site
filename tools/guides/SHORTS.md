@@ -26,6 +26,8 @@ Note 2026-12-18: another thread also posts localized Shorts (de/vi/tr) on this c
 - [x] 2026-12-26 cute-videos/panda-es.mp4 https://youtube.com/shorts/fzCriwvoUWM (es title)
 - [x] 2026-12-27 cute-videos/chick-ja.mp4 https://youtube.com/shorts/Y9IgVdwH98o (ja title)
 - [x] 2026-12-28 cute-videos/donut-ko.mp4 https://youtube.com/shorts/1idaOZLhiUM (ko title)
-- [ ] cute-videos/raccoon-th.mp4 (Thai UI)
+- [x] 2026-12-29 cute-videos/raccoon-th.mp4 https://youtube.com/shorts/jYsKtx6tGhc (th title)
+- Cute queue EMPTY after 12-29: record new clips next (recipe in memory squish-promotion).
 - Upload tip: never press Escape in the upload dialog (closes it, leaves a draft). Fill title/description by JS focus on '#title-textarea #textbox' / '#description-textarea #textbox' then type; Next = document.querySelector('#next-button').click(); Public = tp-yt-paper-radio-button[name=PUBLIC]; Publish = #done-button.
 - Search Console: if REQUEST INDEXING says rejected right after a push, wait a few minutes (Pages CDN) and request again.
+- Check the ACTIVE channel first: DESU also uses channel DESCU (UCn0ws63FgXJikbH3IBWqFkA) in the same Chrome. If Studio shows DESCU, don't switch on your own; ask DESU (he OK'd switching back via youtube.com/channel_switcher on 12-29).
