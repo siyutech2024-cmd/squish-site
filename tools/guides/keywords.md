@@ -36,3 +36,4 @@
 2026-12-28 | chocolate-asmr | chocolate asmr, chocolate snap, chocolate snapping sound, why does chocolate snap, chocolate breaking asmr
 2026-12-29 | color-changing-squishy | color changing squishy, how do color changing squishies work, thermochromic squishy, mood squishy, uv color changing squishy
 2026-12-30 | stress-ball | stress ball, stress balls, how to make a stress ball, diy stress ball, types of stress balls, virtual stress ball
+2026-12-31 | jelly-asmr | jelly asmr, jiggly jelly, wobbly jelly, pudding jiggle, satisfying jelly, jelly game
