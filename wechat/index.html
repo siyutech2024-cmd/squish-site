@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捏捏乐收藏架：微信小游戏</title>
+<meta name="description" content="在微信里玩捏捏乐收藏架：不用下载，打开就能捏，还能看微信好友收集了哪些捏捏玩具。">
+<link rel="canonical" href="https://squish.vitacazap.com/wechat/">
+<meta property="og:type" content="website"><meta property="og:title" content="捏捏乐收藏架：微信小游戏"><meta property="og:description" content="不用下载，打开微信就能捏。"><meta property="og:url" content="https://squish.vitacazap.com/wechat/"><meta property="og:image" content="https://squish.vitacazap.com/store/feature-1024x500.png"><meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#FFE3EC"><link rel="icon" href="../store/icon-512.png">
+<style>
+:root{--ink:#3B2E2A;--muted:#7A6670;--pink:#E2557A;--wx:#07A650}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#FFE3EC,#FFF6EC 420px);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:440px;margin:0 auto;padding:26px 18px 40px;text-align:center}
+.head{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:18px}.head img{width:68px;height:68px;border-radius:17px;box-shadow:0 8px 22px rgba(226,85,122,.22)}
+h1{font-size:24px;line-height:1.25;margin:0}.head p{margin:3px 0 0;color:var(--muted);font-size:15px}
+.card{background:#fff;border-radius:26px;padding:22px 20px;box-shadow:0 8px 26px rgba(226,85,122,.1)}
+h2{font-size:20px;margin:0 0 4px}.sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.code{display:block;width:min(240px,66vw);height:auto;aspect-ratio:1;margin:0 auto}
+.btn{display:block;width:100%;padding:15px 18px;border:0;border-radius:999px;background:var(--wx);color:#fff;font-family:inherit;font-size:18px;font-weight:800;line-height:1.3;cursor:pointer;text-decoration:none}.btn:active{transform:scale(.98)}
+.btn.line{background:#fff;color:var(--wx);box-shadow:inset 0 0 0 2px #A9DFC0}
+ol{list-style:none;counter-reset:n;margin:16px 0 0;padding:0;text-align:left}li{counter-increment:n;position:relative;padding:5px 0 5px 36px}li:before{content:counter(n);position:absolute;left:0;top:6px;width:25px;height:25px;border-radius:50%;background:#E3F7EB;color:var(--wx);font-size:14px;line-height:25px;font-weight:800;text-align:center}
+.ok{margin:10px 0 0;color:var(--wx);font-weight:700;font-size:15px}
+.more{margin-top:16px}.note{color:var(--muted);font-size:14px;margin:18px 0 8px}a{color:var(--pink)}
+[data-for]{display:none}.in-wx [data-for~=wx],.in-phone [data-for~=phone],.in-pc [data-for~=pc]{display:block}
+</style>
+<script>
+// three ways in: WeChat's own browser (long-press the code), another phone browser (search or album), a computer (scan)
+(function(){var u=navigator.userAgent,d=document.documentElement;
+d.className=/MicroMessenger/i.test(u)&&/Android|iPhone|iPad|Mobile/i.test(u)?'in-wx':/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'in-phone':'in-pc'})();
+</script><noscript><style>[data-for~=pc]{display:block}</style></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CWFWC1WCBX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CWFWC1WCBX',{channel:'site',allow_google_signals:false,allow_ad_personalization_signals:false});</script></head>
+<body><main>
+<div class="head"><img src="../store/icon-512.png" alt="" width="68" height="68"><div><h1>捏捏乐收藏架</h1><p>微信小游戏，不用下载，打开就能捏</p></div></div>
+
+<div class="card" data-for="wx pc">
+  <div data-for="wx"><h2>长按小游戏码，马上开玩</h2><p class="sub">长按下面的图，再点弹出的小游戏</p></div>
+  <div data-for="pc"><h2>用手机微信扫一扫</h2><p class="sub">扫完直接进入游戏</p></div>
+  <img class="code" src="../store/wx-code.png" alt="捏捏乐收藏架小游戏码" width="240" height="240">
+</div>
+
+<div data-for="phone">
+  <div class="card">
+    <button class="btn" id="go">复制名字，打开微信</button>
+    <p class="ok" id="ok" role="status" hidden></p>
+    <ol><li>在微信首页上方点搜索</li><li>粘贴「捏捏乐收藏架」</li><li>点搜到的小游戏，开始捏</li></ol>
+  </div>
+  <div class="card more">
+    <h2>也可以用小游戏码</h2><p class="sub">存到相册，在微信扫一扫里点相册选它</p>
+    <img class="code" src="../store/wx-code.png" alt="捏捏乐收藏架小游戏码" width="240" height="240">
+    <button class="btn line" id="save" style="margin-top:12px">保存小游戏码</button>
+  </div>
+</div>
+
+<p class="note">微信版的玩具和进度单独保存，和网页版不互通。</p>
+<a href="../play/" id="web">继续在网页里玩</a>
+</main>
+<script>
+(function(){
+var NAME='捏捏乐收藏架',env=document.documentElement.className.slice(3),from=(/[?&]from=([a-z0-9_]{1,20})/.exec(location.search)||[])[1]||'direct',$=function(i){return document.getElementById(i)};
+function ev(n){gtag('event',n,{channel:'site',env:env,from:from})}
+function say(t){$('ok').textContent=t;$('ok').hidden=false}
+function oldCopy(){var t=document.createElement('textarea');t.value=NAME;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99);var r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();return r}
+ev('wechat_page');
+$('go').onclick=function(){
+  ev('wechat_open');
+  function next(ok){say(ok?'名字已复制，到微信里粘贴就行':'没能自动复制，请在微信里搜「'+NAME+'」');location.href='weixin://'}
+  if(oldCopy())next(true);else if(navigator.clipboard)navigator.clipboard.writeText(NAME).then(function(){next(true)},function(){next(false)});else next(false);
+};
+// iPhone: the share sheet has "save image" (a plain download would land in Files, where WeChat's album cannot see it)
+var file=null;
+if(env==='phone'&&navigator.canShare&&!/Android/i.test(navigator.userAgent))fetch('../store/wx-code.png').then(function(r){return r.blob()}).then(function(b){file=new File([b],'nienie-wechat.png',{type:'image/png'})}).catch(function(){});
+$('save').onclick=function(){
+  ev('wechat_save_code');
+  if(file&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){});return}
+  var a=document.createElement('a');a.href='../store/wx-code.png';a.download='nienie-wechat.png';document.body.appendChild(a);a.click();a.remove();
+};
+})();
+</script>
+</body></html>
