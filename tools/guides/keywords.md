@@ -38,3 +38,4 @@
 2026-12-30 | stress-ball | stress ball, stress balls, how to make a stress ball, diy stress ball, types of stress balls, virtual stress ball
 2026-12-31 | jelly-asmr | jelly asmr, jiggly jelly, wobbly jelly, pudding jiggle, satisfying jelly, jelly game
 2027-01-01 | stretchy-toys | stretchy toys, stretchy squishy, stretchy string fidget, why are stretchy toys satisfying, stretch game
+2027-01-02 | crunchy-asmr | crunchy asmr, crunch sounds, satisfying crunch, crunchy food asmr, why is crunching satisfying, crunch game
